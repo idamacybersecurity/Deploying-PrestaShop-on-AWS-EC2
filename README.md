@@ -24,79 +24,59 @@ This project demonstrates the deployment of a PrestaShop e-commerce application 
 - Configure the security group to allow SSH (22), HTTP (80), and HTTPS (443).
 - Connect to the server using SSH.
 
-```bash
 ssh -i your-key.pem ubuntu@34.235.125.242
-```
 
----
 
 ## Step 2: Update the Server
 
-```bash
 sudo apt update && sudo apt upgrade -y
-```
 
 ---
 
 ## Step 3: Install Apache
 
-```bash
 sudo apt install apache2 -y
-```
 
-```bash
 sudo systemctl enable apache2
 sudo systemctl start apache2
-```
 
 ---
 
 ## Step 4: Install PHP
 
-```bash
 sudo apt install php libapache2-mod-php php-mysql php-cli php-curl php-gd php-intl php-mbstring php-xml php-zip unzip wget -y
-```
 
 ---
 
 ## Step 5: Install MySQL
 
-```bash
 sudo apt install mysql-server -y
-```
 
 ---
 
 ## Step 6: Create the Database
 
-```bash
 sudo mysql
-```
 
-```sql
 CREATE DATABASE prestashop;
 EXIT;
-```
 
 ---
 
 ## Step 7: Download and Extract PrestaShop
 
-```bash
 cd /var/www/html
 wget https://github.com/PrestaShop/PrestaShop/releases/latest/download/prestashop.zip
 sudo unzip prestashop.zip
-```
 
 ---
 
 ## Step 8: Configure Permissions
 
-```bash
+
 sudo chown -R www-data:www-data /var/www/html
 sudo chmod -R 755 /var/www/html
 sudo systemctl restart apache2
-```
 
 ---
 
@@ -104,9 +84,8 @@ sudo systemctl restart apache2
 
 Open your browser and navigate to:
 
-```
+
 http://34.235.125.242
-```
 
 Complete the installation by providing the required shop and database details.
 
@@ -116,9 +95,8 @@ Complete the installation by providing the required shop and database details.
 
 Restart Apache:
 
-```bash
 sudo systemctl restart apache2
-```
+
 
 ---
 
@@ -126,15 +104,15 @@ sudo systemctl restart apache2
 
 **Front Office**
 
-```
+
 http://34.235.125.242
-```
+
 
 **Back Office**
 
-```
+
 http://34.235.125.242/admin
-```
+
 
 ---
 
