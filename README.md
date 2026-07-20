@@ -82,11 +82,6 @@ sudo systemctl restart apache2
 
 ## Step 9: Complete the Installation
 
-Open your browser and navigate to:
-
-
-http://34.235.125.242
-
 Complete the installation by providing the required shop and database details.
 
 ---
@@ -103,13 +98,8 @@ sudo systemctl restart apache2
 **Front Office**
 
 
-http://34.235.125.242
-
-
 **Back Office**
 
-
-http://34.235.125.242/admin
 
 
 ## Skills Demonstrated
