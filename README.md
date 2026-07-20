@@ -98,8 +98,6 @@ Restart Apache:
 sudo systemctl restart apache2
 
 
----
-
 ## Verify the Deployment
 
 **Front Office**
@@ -113,8 +111,6 @@ http://34.235.125.242
 
 http://34.235.125.242/admin
 
-
----
 
 ## Skills Demonstrated
 
