@@ -1,118 +1,58 @@
-# Deploying PrestaShop on AWS EC2
+# AWS Two-Tier PrestaShop Deployment
 
-## Project Overview
+## Overview
 
-This project demonstrates the deployment of a PrestaShop e-commerce application on an Ubuntu EC2 instance hosted on Amazon Web Services (AWS). The setup includes installing Apache, PHP, MySQL, configuring the database, and completing the PrestaShop installation.
+This project demonstrates the deployment of a **two-tier PrestaShop application** on AWS using **two Ubuntu EC2 instances**. The architecture separates the web server from the database server, improving scalability, security, and maintainability.
 
----
+## Architecture
+
+- **Web Server (EC2 1)**
+  - Ubuntu Server
+  - Apache2
+  - PHP 8.3
+  - PrestaShop 8.2.1
+
+- **Database Server (EC2 2)**
+  - Ubuntu Server
+  - MySQL Community Server 8.4
 
 ## Technologies Used
 
-- Amazon EC2
-- Ubuntu Server
+- AWS EC2
+- Ubuntu 24.04 LTS
 - Apache2
 - PHP 8.3
-- MySQL
-- PrestaShop
-- SSH
+- MySQL Community Server 8.4
+- PrestaShop 8.2.1
+- Linux CLI
 
----
+## Project Workflow
 
-## Step 1: Launch an EC2 Instance
+1. Launch two Ubuntu EC2 instances.
+2. Configure the web server and install Apache and PHP.
+3. Configure the database server and install MySQL.
+4. Secure the MySQL installation.
+5. Create the PrestaShop database and user.
+6. Configure the security group to allow MySQL traffic only from the web server.
+7. Download and deploy PrestaShop on the web server.
+8. Complete the PrestaShop installation through the browser.
+9. Verify the Front Office and Back Office.
 
-- Launch an Ubuntu EC2 instance.
-- Configure the security group to allow SSH (22), HTTP (80), and HTTPS (443).
-- Connect to the server using SSH.
+## Project Outcome
 
-ssh -i your-key.pem ubuntu@34.235.125.242
-
-
-## Step 2: Update the Server
-
-sudo apt update && sudo apt upgrade -y
-
----
-
-## Step 3: Install Apache
-
-sudo apt install apache2 -y
-
-sudo systemctl enable apache2
-sudo systemctl start apache2
-
----
-
-## Step 4: Install PHP
-
-sudo apt install php libapache2-mod-php php-mysql php-cli php-curl php-gd php-intl php-mbstring php-xml php-zip unzip wget -y
-
----
-
-## Step 5: Install MySQL
-
-sudo apt install mysql-server -y
-
----
-
-## Step 6: Create the Database
-
-sudo mysql
-
-CREATE DATABASE prestashop;
-EXIT;
-
----
-
-## Step 7: Download and Extract PrestaShop
-
-cd /var/www/html
-wget https://github.com/PrestaShop/PrestaShop/releases/latest/download/prestashop.zip
-sudo unzip prestashop.zip
-
----
-
-## Step 8: Configure Permissions
-
-
-sudo chown -R www-data:www-data /var/www/html
-sudo chmod -R 755 /var/www/html
-sudo systemctl restart apache2
-
----
-
-## Step 9: Complete the Installation
-
-Complete the installation by providing the required shop and database details.
-
----
-
-## Step 10: Post-Installation
-
-Restart Apache:
-
-sudo systemctl restart apache2
-
-
-## Verify the Deployment
-
-**Front Office**
-
-
-**Back Office**
-
-
+The deployment was completed successfully using a **two-tier architecture**, with the web server communicating securely with a dedicated MySQL database server. The PrestaShop application was fully installed and accessible through both the Front Office and Back Office.
 
 ## Skills Demonstrated
 
 - AWS EC2
 - Linux Administration
 - Apache Web Server
-- PHP
-- MySQL
-- PrestaShop Deployment
-- SSH
-- Cloud Computing
-
+- PHP Configuration
+- MySQL Administration
+- Security Group Configuration
+- Two-Tier Architecture
+- Web Application Deployment
+- Cloud Infrastructure
 ---
 
 ### 📊 Evidence 
